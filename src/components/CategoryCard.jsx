@@ -1,0 +1,21 @@
+import { Link } from "react-router-dom"
+import { domain } from "../store"
+
+const CategoryCard = ({category}) => {
+  return (
+     <Link
+            className="card bg-white shadow-sm hover:bg-yellow-500 transition"
+          >
+            <figure>
+              <img src={domain + category.img?.url} alt="Shoes" />
+            </figure>
+            <div className="card-body">
+              <h2 className="text-2xl text-center capitalize w-full font-bold text-gray-900">
+                {category.name}
+              </h2>
+            </div>
+          </Link>
+  )
+}
+
+export default CategoryCard
