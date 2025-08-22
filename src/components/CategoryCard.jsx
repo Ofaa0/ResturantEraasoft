@@ -1,21 +1,25 @@
-import { Link } from "react-router-dom"
-import { domain } from "../store"
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { domain } from "../store";
 
-const CategoryCard = ({category}) => {
+const CategoryCard = ({ category }) => {
   return (
-     <Link
-            className="card bg-white shadow-sm hover:bg-yellow-500 transition"
-          >
-            <figure>
-              <img src={domain + category.img?.url} alt="Shoes" />
-            </figure>
-            <div className="card-body">
-              <h2 className="text-2xl text-center capitalize w-full font-bold text-gray-900">
-                {category.name}
-              </h2>
-            </div>
-          </Link>
-  )
-}
+    <motion.div whileTap={{scale:0.8}}>
+      <Link
+        to={`cates/${category.documentId}`}
+        className="card bg-white shadow-xl hover:bg-yellow-500 transition"
+      >
+        <figure>
+          <img loading="lazy" src={domain + category.img?.url} alt="Shoes" />
+        </figure>
+        <div className="card-body">
+          <h2 className="text-2xl text-center capitalize w-full font-bold text-gray-900">
+            {category.name}
+          </h2>
+        </div>
+      </Link>
+    </motion.div>
+  );
+};
 
-export default CategoryCard
+export default CategoryCard;

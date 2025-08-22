@@ -1,24 +1,16 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { domain } from "../store";
 import CategoryCard from "./CategoryCard";
+import { CategoriesRepo } from "../data/Repo";
 const CategoriesList = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    axios
-      .get(domain + "/api/categories", {
-        params: {
-          populate: "*",
-        },
-      })
+    CategoriesRepo.get_categories()
       .then((res) => {
-        console.log(res.data.data);
         setCategories(res.data.data);
         setLoading(false);
       })
       .catch((err) => {
-        console.log(err);
         setLoading(false);
       });
   }, []);
