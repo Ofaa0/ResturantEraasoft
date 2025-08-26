@@ -16,9 +16,9 @@ const LoginLeftForm = () => {
   const toggleSeePass = () => {
     setSeePass(!seePass);
   };
-  useEffect(() => {
-    checkRole();
-  }, [location.pathname]);
+  // useEffect(() => {
+  //   checkRole();
+  // }, [location.pathname]);
 
   return (
     <div className="w-[50%] bg-white flex justify-center">

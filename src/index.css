@@ -4,7 +4,10 @@
 body{
   overflow-x: hidden;
 }
-
+::selection{
+  background-color: orange;
+  color: brown;
+}
 /* لون الدوائر */
 .swiper-pagination-bullet {
   background: gray;

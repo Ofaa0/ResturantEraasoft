@@ -8,10 +8,10 @@ import { useOrderList } from "../store";
 import useLogin from "../hooks/useLogin";
 const LeftSideBar = () => {
   const { openList } = useOrderList();
-    const { logout } = useLogin();
+  const { logout } = useLogin();
 
   return (
-    <div className="w-1/4 px-4 bg-white h-full border-r-2 border-gray-300 flex flex-col gap-1">
+    <div className="w-1/2 lg:w-1/4 px-4 bg-white h-full border-r-2 border-gray-300 flex flex-col gap-1">
       <img src={Logo} alt="Logo" />
       <div id="btns" className="flex flex-col">
         <Link
@@ -44,13 +44,18 @@ const LeftSideBar = () => {
         </Link>
         <div
           onClick={openList}
-          className="text-black flex gap-3 items-center py-3 px-3 rounded-2xl cursor-pointer hover:bg-[#881d09] transition"
+          className="btn btn-error btn-soft capitalize w-full font-medium text-[14px] mb-2"
         >
           <LuFilePenLine />
           <p className="font-bold">Order List</p>
         </div>
       </div>
-      <button onClick={logout} className="btn btn-warning w-full self-end text-[20px]">Log Out</button>
+      <button
+        onClick={logout}
+        className="btn btn-warning w-full self-end text-[20px]"
+      >
+        Log Out
+      </button>
     </div>
   );
 };

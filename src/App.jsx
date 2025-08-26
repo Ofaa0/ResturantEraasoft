@@ -4,6 +4,8 @@ import MainLayout from "./layout/MainLayout";
 import CategoriesPage from "./pages/CategoriesPage";
 import CategoryFoodsPage from "./pages/CategoryFoodsPage";
 import { Toaster } from "react-hot-toast";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import { ProtectedLogin } from "./routes/ProtectedLogin";
 
 function App() {
   return (
@@ -11,13 +13,44 @@ function App() {
       <Toaster position="top-center" reverseOrder={false} />
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<LoginPage />}></Route>
-          <Route path="/" element={<LoginPage />}></Route>
-          <Route path="/pos" element={<MainLayout />}>
+          <Route
+            path="/login"
+            element={
+              <ProtectedLogin>
+                <LoginPage />
+              </ProtectedLogin>
+            }
+          ></Route>
+          <Route
+            path="/"
+            element={
+              <ProtectedLogin>
+                <LoginPage />
+              </ProtectedLogin>
+            }
+          ></Route>
+          <Route
+            path="/pos"
+            element={
+              <ProtectedRoute allowedRole={["cashier"]}>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
             <Route index element={<CategoriesPage />}></Route>
             <Route path="cates/:cateId" element={<CategoryFoodsPage />}></Route>
           </Route>
-          <Route path="/admin" element={<MainLayout />}>
+
+          {/* --------------Admin Routes------------------ */}
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRole={["admin"]}>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
             <Route
               index
               element={

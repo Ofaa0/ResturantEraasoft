@@ -35,7 +35,7 @@ const CategoriesList = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 py-6">
           {categories.map((el) => (
-            <CategoryCard key={el.documentId} category={el} />
+            <CategoryCard key={el.documentId} category={el}/>
           ))}
         </div>
       )}

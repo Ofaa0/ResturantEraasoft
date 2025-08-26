@@ -41,9 +41,11 @@ const CategoryFoodList = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 py-6">
-          {categoryList.products?.map((el) => (
-            <FoodCard key={el.documentId} food={el} />
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 py-6"
+        >
+          {categoryList.products?.map((el,index) => (
+            <FoodCard key={el.documentId} food={el} index={index}/>
           ))}
         </div>
       )}
